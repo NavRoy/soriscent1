@@ -1,0 +1,16 @@
+import {SITE,WA} from "@/lib/site";import {products} from "@/data/products";import {notFound} from "next/navigation";import Link from "next/link";import Gallery from "@/components/Gallery";import SizePicker from "@/components/SizePicker";import ProductCard from "@/components/ProductCard";import Reveal from "@/components/Reveal";import SectionHead from "@/components/SectionHead";import StickyBar from "@/components/StickyBar";import {I} from "@/components/Icons";
+export const generateStaticParams=()=>products.map(p=>({slug:p.slug}));
+const W={him:"For him",her:"For her",unisex:"Unisex"};
+export function generateMetadata({params}:{params:{slug:string}}){const p=products.find(x=>x.slug===params.slug);if(!p)return{};const d=`${p.name}: ${p.tagline}. ${p.desc} 30 ml parfum by Soriscent.`;return{title:`${p.name}, ${p.tagline} parfum`,description:d,alternates:{canonical:`/products/${p.slug}`},openGraph:{title:`${p.name} | Soriscent`,description:d,images:[p.img]}}}
+export default function P({params}:{params:{slug:string}}){const p=products.find(x=>x.slug===params.slug);if(!p)return notFound();const s=p.sizes[0];
+const acc=[["Ingredients","Perfume Oil, Perfumers Alcohol."],["How to use","Hold the bottle 15–20 cm away and spray on the apparel. Patch test recommended before use."],["Caution","Flammable until dry. Do not use near flame or heat. Avoid spraying in eyes. Keep out of reach of children. For external use only. Store in a cool, dry place away from direct sunlight."]];
+const ld={"@context":"https://schema.org","@type":"Product",name:`Soriscent ${p.name}`,description:p.desc,image:SITE+p.img,brand:{"@type":"Brand",name:"Soriscent"},offers:{"@type":"Offer",price:s.price,priceCurrency:"INR",url:`${SITE}/products/${p.slug}`}};
+return(<main className="wrap page"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/><p className="crumb"><Link href="/">Home</Link> / <Link href="/collections">Collections</Link> / {p.name}</p>
+<div className="pdp"><Gallery p={p}/><div className="pd-info"><p className="eyebrow">Fine fragrance · 30 ml parfum</p><h1>{p.name}</h1>
+<div className="chips">{p.accords.map(a=><span key={a}>{a}</span>)}</div><p className="dsc">{p.desc}</p><SizePicker p={p}/>
+<a className="btn ghost wide" target="_blank" rel="noreferrer" href={`${WA}?text=${encodeURIComponent("Hi! I'd like to know more about "+p.name)}`}>Enquire on WhatsApp</a>
+<div className="pd-trust"><div><em>{I.shield}</em>Perfume oils</div><div><em>{I.gift}</em>Gift-ready box</div><div><em>{I.bag}</em>Travel friendly</div></div></div></div>
+<Reveal><section className="pd-sec pd-det"><div className="accs">{acc.map(([t,d],i)=><details key={t} open={i===0}><summary>{t}</summary><p>{d}</p></details>)}</div>
+<aside className="pack"><p className="eyebrow">Pack details</p><dl><dt>MRP (incl. of all taxes)</dt><dd><s>₹{s.mrp}</s> ₹{s.price} (30 ML)</dd><dt>Batch No.</dt><dd>01</dd><dt>Marketed by</dt><dd>A Soriscents LLP</dd><dt>Customer care</dt><dd>+91 73370 90949</dd></dl></aside></section></Reveal>
+<section className="pd-sec"><SectionHead eye="More from Soriscent" title={<>You may also <i>like</i></>}/><div className="car pd-car">{products.filter(x=>x.slug!==p.slug).map(x=><ProductCard key={x.slug} p={x}/>)}</div></section>
+<StickyBar name={p.name} price={s.price}/></main>)}

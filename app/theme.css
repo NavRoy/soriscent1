@@ -1,0 +1,137 @@
+/* ============ SORISCENT: EASY CUSTOMISING ============
+   Change a value here, save, and the site updates.
+   This file loads after globals.css, so it wins. */
+:root{
+  /* colours */
+  --ink:#2a1810; --brown:#6b4126; --caramel:#b07a4f; --gold:#c9a267;
+  --sand:#d9b99b; --cream:#f1e3d3; --paper:#ffffff; --soft:#fbf6f0;
+  /* spacing and shape */
+  --page-top:28px;        /* gap between header and page content */
+  --section-gap:100px;    /* top/bottom space of home sections */
+  --section-gap-mobile:52px;
+  --radius:14px;          /* corner roundness of cards */
+  --card-height-mobile:250px; /* curated collection cards on phones */
+}
+
+/* ---- spacing on inner pages ---- */
+.page{padding-top:var(--page-top)}
+.cur,.fy,.house,.gift{padding-top:var(--section-gap);padding-bottom:var(--section-gap)}
+.hc,.ccard,.fi{border-radius:var(--radius)}
+.hg{border-radius:var(--radius);overflow:hidden}
+
+/* ---- About, Contact, FAQ, policy pages ---- */
+.info-hero{text-align:center;padding:36px 20px 40px;border-radius:calc(var(--radius)*1.5);background:linear-gradient(165deg,var(--soft),var(--cream));border:1px solid #c9a26755;margin-bottom:24px}
+.info-hero .crumb{margin-bottom:10px}.info-hero .cl-s{margin:8px auto 0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.info .info-card{display:block;margin:0;max-width:none;padding:26px;background:#fff;border:1px solid #2a181012;border-top:3px solid var(--gold);border-radius:var(--radius);box-shadow:0 10px 30px #6b412614;overflow-wrap:anywhere;transition:.3s}
+.info a.info-card:hover{transform:translateY(-4px);border-top-color:var(--brown)}
+
+/* ---- header strip and menu button (tablet and phone) ---- */
+.sh-strip a+a{border-left:1px solid #2a181014}
+@media(max-width:1000px){
+  .sh .ib.burger{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--brown);border:1px solid #2a181012;box-shadow:0 4px 14px #6b412626;flex:none}
+  .sh .ib.burger svg{width:18px;height:18px}
+}
+
+/* ---- phones ---- */
+@media(max-width:700px){
+  .cur,.fy,.house,.gift{padding-top:var(--section-gap-mobile);padding-bottom:var(--section-gap-mobile)}
+  .sh-ms{padding:10px 12px}
+  .sh-ms button{padding:11px 18px;box-shadow:0 4px 16px #6b41261a}
+
+  /* House of Soriscent: 2 x 2 */
+  .hg{grid-template-columns:1fr 1fr;gap:10px;border:0;background:none;box-shadow:none;overflow:visible}
+  .hg>div{display:flex}
+  .hg .hc{width:100%;min-height:0;padding:18px 14px 22px;background:#fff;border:1px solid #c9a26744;box-shadow:0 8px 22px #6b412614;text-align:center}
+  .hc small{display:none}.hc .hi svg{width:38px;height:38px}
+  .hc h3{font-size:21px;line-height:1.15;margin-top:8px}
+  .hc p{font-size:12.5px;line-height:1.55;margin:6px auto 0}
+  .hc::after{font-size:90px;bottom:-18px;right:6px}
+
+  /* Curated collections: 2 x 2 */
+  .cgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .ccard{height:var(--card-height-mobile)}
+  .ccard h3{font-size:20px;padding:14px 10px 0;text-align:center}
+  .ccard .cb{width:66%;bottom:14px}
+  .ccard .lb{display:none}
+
+  /* Find your scent: two per row, centred */
+  .fgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px;min-height:0}
+  .fc{width:calc(50% - 5px)}
+  .fi{aspect-ratio:4/5}.fi .bottle{width:66%;margin-bottom:6px}
+  .fi em{font-size:16px;left:10px;top:8px}
+  .fc h3{font-size:13px}.ftabs{gap:18px;margin-bottom:26px}
+
+  /* Collections page: two products per row, one-line pills */
+  .pills{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+  .pills button{flex:none}
+  .fbtn,.ftop span{white-space:nowrap}.ftop select{min-width:0;padding:10px}
+  .pgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .pgrid .pc{min-width:0}
+  .pgrid .pc-img{padding:34px 18% 12px;aspect-ratio:4/5}
+  .pgrid .pc-body{padding:12px 10px}
+  .pgrid .pc-body h3{font-size:13px}
+  .pgrid .pc-body em,.pgrid .pc-tags{display:none}
+  .pgrid .pc-badge{font-size:8px;letter-spacing:.06em;padding:4px 7px}
+  .pgrid .pc-price{flex-wrap:wrap;justify-content:center;gap:6px}
+  .pgrid .pc-price>:last-child{width:100%;margin:4px 0 0}
+
+  /* smaller floating buttons so they cover less */
+  .wa,.music{transform:scale(.82)}
+}
+@media(max-width:700px){
+  .hc .hi,.hc .hi svg{margin-top:0;margin-bottom:0}.hc .hi{display:block;margin-bottom:6px}
+  .fi em{display:none}
+  .pgrid .pc-badge{max-width:calc(100% - 58px);letter-spacing:0;line-height:1.3;white-space:normal}
+}
+
+/* ---- Product page: trust boxes on phones ---- */
+@media(max-width:700px){
+  .pd-trust{
+    grid-template-columns:repeat(3,1fr);   /* 3 boxes in one row */
+    gap:8px;                               /* space between boxes */
+    margin-top:16px;
+  }
+  .pd-trust div{
+    padding:14px 4px;                      /* box height and inner space */
+    border-radius:14px;                    /* corner roundness */
+    background:var(--soft);                /* box colour */
+    border:1px solid #c9a26755;            /* gold border */
+    font-size:11px;                        /* text size */
+    line-height:1.35;
+  }
+  .pd-trust em{
+    width:34px;                            /* icon circle size */
+    height:34px;
+    margin-bottom:8px;
+  }
+
+  /* lines up the WhatsApp button, which sits slightly to the right */
+  .pd-info .btn.ghost.wide{margin-left:0}
+}
+
+/* ---- Price card: "Save" tag (all screens) ---- */
+.pd-save{align-self:center;background:#c9a26726;border:1px solid var(--gold);color:var(--brown);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+@media(max-width:700px){
+  /* ---- Price card on phones ---- */
+  .pd-buy{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px 14px;padding:20px 18px;border:1px solid #c9a26766;border-top:3px solid var(--gold);border-radius:18px;background:linear-gradient(165deg,#fff 40%,var(--soft));box-shadow:0 14px 34px #6b41261f}
+  .pd-buy>*{margin:0}
+  .pd-pr{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-bottom:16px;border-bottom:1px dashed #c9a26788}
+  .pd-pr b{order:1;font-size:40px;line-height:1}   /* price size */
+  .pd-pr s{order:2;font-size:16px;margin:0}
+  .pd-save{order:3;margin-left:auto}
+  .pd-pr small{order:4;width:100%;font-size:11px;opacity:.7;margin:0}
+  .pd-l{margin:0}
+  .sizes{justify-self:end;margin:0}
+  .sizes button{padding:8px 18px;font-size:12px}
+  .pd-row{grid-column:1/-1;margin:0}
+
+  /* ---- Shorter header on inner pages ---- */
+  body:has(main.page) .sh-strip,
+  body:has(main.page) .sh-ms{display:none}
+  body:has(main.page) .sh-sp{height:95px}
+
+  /* stop the sound button covering the price card */
+  body:has(.pdp) .music{display:none}
+}

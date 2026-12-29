@@ -1,0 +1,4 @@
+import Link from "next/link";import Bottle from "./Bottle";import CartButton from "./CartButton";import HeartButton from "./HeartButton";import {Product} from "@/data/products";
+export default function ProductCard({p}:{p:Product}){const s=p.sizes[0];const b="30 ml · Travel friendly";
+return(<article className="pc"><div className="pc-img" style={{background:`radial-gradient(circle at 50% 35%,#fff,${p.tint[0]}40)`}}><Link href={`/products/${p.slug}`} aria-label={p.name}><Bottle p={p}/></Link><span className="pc-badge">{b}</span><HeartButton/></div>
+<div className="pc-body"><h3>{p.name}</h3><em>{p.tagline}</em><div className="pc-tags">{p.accords.slice(0,2).map(a=><span key={a}>{a}</span>)}</div><div className="pc-price"><s>₹{s.mrp}</s><b>₹{s.price}</b><CartButton name={p.name}/></div></div></article>)}
