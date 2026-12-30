@@ -4,9 +4,9 @@ import Link from "next/link";import {useCallback,useEffect,useState} from "react
 type Sl={img:string;mobileImg?:string;href:string;alt:string};
 /* To remove a banner, delete its line. For phone designs, add mobileImg:"/banners/name-mobile.jpg" */
 const S:Sl[]=[
-{img:"/banners/blackbook.jpg.jpeg",href:"/products/black-book",alt:"Soriscent Black Book parfum"},
-{img:"/banners/collection.jpg.jpeg",href:"/collections",alt:"Crisperos, Vanilla Club, Purple and First Crush parfums"},
-{img:"/banners/offer.jpg.jpeg",href:"/collections",alt:"Soriscent year-end offer, buy 2 get 1 free"}];
+{img:"/banners/blackbook.jpg",mobileImg:"/banners/mobile-blackbook.jpg",href:"/products/black-book",alt:"Soriscent Black Book parfum"},
+{img:"/banners/collection.jpg",mobileImg:"/banners/mobile-collection.jpg",href:"/collections",alt:"Crisperos, Vanilla Club, Purple and First Crush parfums"},
+{img:"/banners/offer.jpg",mobileImg:"/banners/mobile-offer.jpg",href:"/collections",alt:"Soriscent year-end offer, buy 2 get 1 free"}];
 
 export default function Hero(){const[c,setC]=useState(0);
 const go=useCallback((i:number)=>setC((i+S.length)%S.length),[]);
